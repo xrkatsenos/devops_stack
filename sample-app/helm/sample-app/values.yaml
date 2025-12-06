@@ -1,0 +1,76 @@
+replicaCount: 1
+
+image:
+  repository: sample-app
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: false
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations: {}
+  hosts:
+    - host: app.127.0.0.1.nip.io
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# OIDC Configuration
+oidc:
+  clientId: "sample-app"
+  clientSecret: "sample-app-client-secret"
+  discoveryUrl: "http://keycloak.keycloak.svc.cluster.local/realms/master/.well-known/openid-configuration"
+  authUrl: "http://keycloak/realms/master/protocol/openid-connect/auth"
+  tokenUrl: "http://keycloak/realms/master/protocol/openid-connect/token"
+
+# Session secret for OAuth flow
+sessionSecret: "change-this-in-production-to-a-random-secret"

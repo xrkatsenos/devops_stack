@@ -1,0 +1,23 @@
+controller:
+  replicaCount: 1
+  
+  service:
+    #type: LoadBalancer
+    # For local development with minikube/kind, you may need NodePort instead
+    type: NodePort
+  
+  metrics:
+    enabled: true
+    serviceMonitor:
+      enabled: false
+  
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  
+  admissionWebhooks:
+    enabled: true

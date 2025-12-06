@@ -1,0 +1,63 @@
+server:
+  # Run in development mode (not for production!)
+  # In dev mode, Vault is automatically initialized and unsealed
+  dev:
+    enabled: true
+    devRootToken: "root"
+
+  # Enable the Vault UI
+  ui:
+    enabled: true
+    serviceType: "ClusterIP"
+
+  # Resources
+  resources:
+    requests:
+      memory: 256Mi
+      cpu: 250m
+    limits:
+      memory: 512Mi
+      cpu: 500m
+
+  # Data storage (only used in non-dev mode)
+  dataStorage:
+    enabled: false
+    size: 10Gi
+    storageClass: null
+
+  # High availability (disabled for dev mode)
+  ha:
+    enabled: false
+
+  # Service configuration
+  service:
+    enabled: true
+    type: ClusterIP
+    port: 8200
+
+  # Standalone server configuration
+  standalone:
+    enabled: true
+    config: |
+      ui = true
+      
+      listener "tcp" {
+        tls_disable = 1
+        address = "[::]:8200"
+        cluster_address = "[::]:8201"
+      }
+      
+      storage "file" {
+        path = "/vault/data"
+      }
+
+# Injector (for sidecar injection)
+injector:
+  enabled: true
+  resources:
+    requests:
+      memory: 128Mi
+      cpu: 100m
+    limits:
+      memory: 256Mi
+      cpu: 250m

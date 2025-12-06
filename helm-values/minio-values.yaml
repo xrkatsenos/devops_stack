@@ -1,0 +1,53 @@
+mode: standalone
+
+replicas: 1
+
+persistence:
+  enabled: true
+  size: 10Gi
+
+resources:
+  requests:
+    memory: 512Mi
+    cpu: 250m
+  limits:
+    memory: 1Gi
+    cpu: 500m
+
+consoleService:
+  type: ClusterIP
+  port: 9001
+
+service:
+  type: ClusterIP
+  port: 9000
+
+# Enable browser access
+consoleIngress:
+  enabled: false  # We create custom ingress in Terraform
+
+ingress:
+  enabled: false  # We create custom ingress in Terraform
+
+# Buckets to create on startup
+buckets:
+  - name: data
+    policy: none
+    purge: false
+  - name: backups
+    policy: none
+    purge: false
+
+# Users to create
+users:
+  - accessKey: console
+    secretKey: console123
+    policy: consoleAdmin
+
+# Policies
+policies: []
+
+# Custom command args
+extraArgs:
+  - --console-address
+  - ":9001"

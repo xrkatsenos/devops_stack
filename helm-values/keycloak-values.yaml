@@ -1,0 +1,26 @@
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  ports:
+    http: 80
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+# Production settings
+production: false
+
+# Proxy mode for running behind ingress
+# Options: edge, reencrypt, passthrough
+# Use 'edge' when TLS terminates at ingress
+proxyHeaders: xforwarded
+
+# Logging
+logging:
+  level: INFO
